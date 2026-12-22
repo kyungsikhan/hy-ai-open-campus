@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HY-AI Open Campus | 한양대학교 AI중심대학사업단</title>
+  <meta name="description" content="한양대학교 AI중심대학사업에서 지원하는 주제별 AI 교육 프로그램 오픈 아카이브입니다." />
+  <meta property="og:title" content="HY-AI Open Campus" />
+  <meta property="og:description" content="한양대학교 AI중심대학사업 지원 주제별 AI 교육 프로그램" />
+  <link rel="icon" type="image/png" href="assets/hylion.png" />
+
+  <!-- Fonts: Plus Jakarta Sans (EN/NUM) + SUIT Variable (KR) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/variable/woff2/SUIT-Variable.css" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 1. Top Institutional Utility Bar -->
+  <div class="utility-bar">
+    <div class="container utility-bar__inner">
+      <div class="utility-bar__brand">
+        <span class="utility-bar__univ">HANYANG UNIVERSITY</span>
+        <span class="utility-bar__sep">|</span>
+        <span>AI중심대학사업단</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Main Header -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <button type="button" id="homeLogoBtn" class="site-brand" aria-label="HY-AI Open Campus 홈으로">
+        HY-AI <span class="site-brand__sub">Open Campus</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== VIEW 1: 프로그램 목록 (첫 화면) ==================== -->
+  <main id="programListView" class="view-section">
+    <!-- Hero Banner -->
+    <section class="hero">
+      <div class="hero__ring-1" aria-hidden="true"></div>
+      <div class="hero__ring-2" aria-hidden="true"></div>
+
+      <div class="container hero__inner">
+        <div>
+          <div class="hero__eyebrow">
+            <span class="hero__gold-bar" aria-hidden="true"></span>
+            <span class="hero__eyebrow-text">AI중심대학사업 교육 콘텐츠</span>
+          </div>
+          <h1 class="hero__title">주제별 AI 교육 프로그램</h1>
+          <p class="hero__desc">
+            한양대학교 AI중심대학사업에서 지원하는 기초·심화 교과 강좌와 AX Series 특강을
+            프로그램별로 탐색하고 바로 시청하실 수 있습니다.
+          </p>
+        </div>
+
+        <div class="hero__mascot-wrap">
+          <img
+            src="assets/hylion.png"
+            alt="한양대학교 공식 마스코트 하이리온"
+            class="hero__mascot"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Program Directory -->
+    <section class="container directory">
+      <div class="filter-bar">
+        <div id="filterTabs" class="filter-tabs" role="tablist" aria-label="프로그램 분류"></div>
+        <div id="programCountText" class="program-count tabular-nums"></div>
+      </div>
+
+      <div id="programGrid" class="program-grid"></div>
+    </section>
+  </main>
+
+  <!-- ==================== VIEW 2: 세부 강의 영상 목록 ==================== -->
+  <main id="programDetailView" class="view-section hidden">
+    <!-- Sub-page Banner -->
+    <section class="hero">
+      <div class="container detail-banner">
+        <button type="button" id="backToListBtn" class="back-btn">
+          ← 전체 프로그램 목록으로
+        </button>
+
+        <div class="detail-banner__row">
+          <div>
+            <div class="detail-banner__meta">
+              <span id="detailBadge" class="program-card__badge"></span>
+              <span id="detailYear" class="detail-banner__year tabular-nums"></span>
+            </div>
+            <h1 id="detailTitle" class="detail-banner__title"></h1>
+            <p id="detailDesc" class="detail-banner__desc"></p>
+          </div>
+
+          <div class="detail-banner__count-box">
+            <span>수록 강의</span>
+            <span id="detailCount" class="detail-banner__count-num tabular-nums"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Detail Content -->
+    <section class="container detail-content">
+      <!-- YouTube Embed Player -->
+      <div id="playerSection" class="player-card hidden">
+        <div id="playerFrame" class="player-frame"></div>
+        <div class="player-bar">
+          <div>
+            <div id="playerBarTitle" class="player-bar__title"></div>
+            <div id="playerBarMeta" class="player-bar__meta tabular-nums"></div>
+          </div>
+          <div class="player-controls">
+            <button type="button" id="prevBtn" class="ctrl-btn">← 이전 강의</button>
+            <button type="button" id="nextBtn" class="ctrl-btn ctrl-btn--primary">다음 강의 →</button>
+            <button type="button" id="closePlayerBtn" class="ctrl-btn ctrl-btn--ghost">닫기 ✕</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lecture List -->
+      <div>
+        <div class="section-heading">
+          <h2 class="section-heading__title">
+            <span class="section-heading__bar" aria-hidden="true"></span>
+            세부 강의 영상 목록
+          </h2>
+          <span class="section-heading__hint">강의를 클릭하면 상단에서 바로 재생됩니다</span>
+        </div>
+
+        <div id="lectureGroups" class="lecture-groups"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 3. Compact Institutional Footer -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__top">
+        <div class="site-footer__org">
+          <span class="site-footer__org-ko">한양대학교 AI중심대학사업단</span>
+          <span class="site-footer__org-en">Hanyang University National Center of Excellence in AI</span>
+        </div>
+        <div class="site-footer__badges">
+          <span class="site-footer__badge">과학기술정보통신부</span>
+          <span class="site-footer__badge">정보통신기획평가원</span>
+          <span class="site-footer__badge">한양대학교</span>
+        </div>
+      </div>
+
+      <div class="site-footer__bottom">
+        <p>본 교육 콘텐츠는 과학기술정보통신부 및 정보통신기획평가원의 AI중심대학사업 지원으로 제작되었습니다.</p>
+        <p>Copyright © 2026 Hanyang University. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data/programs.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
