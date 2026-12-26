@@ -1,9 +1,22 @@
 (() => {
   const PROGRAMS = window.PROGRAMS_DATA || [];
+  const SLIDES_SYNC = window.SLIDES_SYNC || {};
 
   let activeCategory = 'all';
   let currentProgram = null;
   let currentVideoId = null;
+
+  // Slide sync state
+  let currentSlides = [];
+  let currentSlideIdx = 0;
+  let autoSyncEnabled = true;
+  let syncTimer = null;
+
+  // YouTube IFrame API state
+  let ytApiLoaded = false;
+  let ytApiReady = false;
+  let ytPlayer = null;
+  let pendingYtVideoId = null;
 
   // DOM Elements
   const programListView = document.getElementById('programListView');
@@ -20,11 +33,21 @@
   const lectureGroupsEl = document.getElementById('lectureGroups');
 
   const playerSection = document.getElementById('playerSection');
+  const playerStage = document.getElementById('playerStage');
   const playerFrame = document.getElementById('playerFrame');
   const playerBarTitle = document.getElementById('playerBarTitle');
   const playerBarMeta = document.getElementById('playerBarMeta');
   const prevBtn = document.getElementById('prevBtn');
   const nextBtn = document.getElementById('nextBtn');
+
+  const slidePanel = document.getElementById('slidePanel');
+  const slideStrip = document.getElementById('slideStrip');
+  const slideCurrentImg = document.getElementById('slideCurrentImg');
+  const slideCounter = document.getElementById('slideCounter');
+  const slideTimeBadge = document.getElementById('slideTimeBadge');
+  const autoSyncBtn = document.getElementById('autoSyncBtn');
+  const prevSlideBtn = document.getElementById('prevSlideBtn');
+  const nextSlideBtn = document.getElementById('nextSlideBtn');
 
   function escapeHtml(str) {
     return String(str ?? '')
@@ -35,9 +58,13 @@
       .replace(/'/g, '&#39;');
   }
 
-  /**
-   * 다양한 YouTube URL 또는 11자리 영상 ID에서 YouTube Video ID를 추출합니다.
-   */
+  function formatTime(sec) {
+    const s = Math.max(0, Math.floor(Number(sec) || 0));
+    const m = Math.floor(s / 60);
+    const rem = s % 60;
+    return `${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+  }
+
   function extractYouTubeId(input) {
     if (!input) return '';
     const trimmed = String(input).trim();
@@ -76,6 +103,172 @@
     }
   }
 
+  // ---- YouTube IFrame Player API Management ----
+  function ensureYouTubeApi() {
+    if (ytApiLoaded) return;
+    ytApiLoaded = true;
+    const prevCallback = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => {
+      ytApiReady = true;
+      if (typeof prevCallback === 'function') prevCallback();
+      if (pendingYtVideoId) {
+        const vid = pendingYtVideoId;
+        pendingYtVideoId = null;
+        mountYouTubePlayer(vid);
+      }
+    };
+    const tag = document.createElement('script');
+    tag.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(tag);
+  }
+
+  function destroyYouTubePlayer() {
+    stopSyncLoop();
+    pendingYtVideoId = null;
+    if (ytPlayer) {
+      try {
+        ytPlayer.destroy();
+      } catch {
+        // ignore
+      }
+      ytPlayer = null;
+    }
+    playerFrame.innerHTML = '';
+  }
+
+  function mountYouTubePlayer(ytId) {
+    destroyYouTubePlayer();
+    if (!ytApiReady || !window.YT || !window.YT.Player) {
+      pendingYtVideoId = ytId;
+      ensureYouTubeApi();
+      return;
+    }
+
+    const mountEl = document.createElement('div');
+    mountEl.id = 'ytPlayerMount';
+    playerFrame.appendChild(mountEl);
+
+    ytPlayer = new window.YT.Player('ytPlayerMount', {
+      host: 'https://www.youtube-nocookie.com',
+      videoId: ytId,
+      playerVars: {
+        rel: 0,
+        modestbranding: 1,
+        cc_load_policy: 1,
+        cc_lang_pref: 'ko'
+      },
+      events: {
+        onStateChange: (e) => {
+          if (e.data === window.YT.PlayerState.PLAYING) {
+            startSyncLoop();
+          } else {
+            stopSyncLoop();
+          }
+        }
+      }
+    });
+  }
+
+  function startSyncLoop() {
+    if (syncTimer || currentSlides.length === 0) return;
+    syncTimer = setInterval(() => {
+      if (!autoSyncEnabled || !ytPlayer || typeof ytPlayer.getCurrentTime !== 'function') return;
+      const t = ytPlayer.getCurrentTime();
+      let matchedIdx = 0;
+      for (let i = 0; i < currentSlides.length; i++) {
+        if (currentSlides[i].time <= t + 0.3) {
+          matchedIdx = i;
+        } else {
+          break;
+        }
+      }
+      if (matchedIdx !== currentSlideIdx) {
+        setActiveSlide(matchedIdx, false);
+      }
+    }, 250);
+  }
+
+  function stopSyncLoop() {
+    if (syncTimer) {
+      clearInterval(syncTimer);
+      syncTimer = null;
+    }
+  }
+
+  // ---- Slide Viewer Rendering & Sync ----
+  function setupSlides(videoId) {
+    currentSlides = SLIDES_SYNC[videoId] || [];
+    currentSlideIdx = 0;
+
+    if (currentSlides.length === 0) {
+      playerStage.classList.remove('has-slides');
+      slidePanel.classList.add('hidden');
+      slideStrip.classList.add('hidden');
+      slideStrip.innerHTML = '';
+      return;
+    }
+
+    playerStage.classList.add('has-slides');
+    slidePanel.classList.remove('hidden');
+    slideStrip.classList.remove('hidden');
+
+    slideStrip.innerHTML = currentSlides
+      .map(
+        (s, i) => `
+          <button type="button" class="slide-thumb ${i === 0 ? 'is-active' : ''}" data-slide-idx="${i}">
+            <img src="${escapeHtml(s.img)}" alt="슬라이드 ${s.page}" loading="lazy" class="slide-thumb__img" />
+            <div class="slide-thumb__meta tabular-nums">
+              <span>P.${s.page}</span>
+              <span>${formatTime(s.time)}</span>
+            </div>
+          </button>
+        `
+      )
+      .join('');
+
+    slideStrip.querySelectorAll('.slide-thumb').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.slideIdx);
+        setActiveSlide(idx, true);
+      });
+    });
+
+    setActiveSlide(0, false);
+  }
+
+  function setActiveSlide(idx, seekVideo = false) {
+    if (currentSlides.length === 0) return;
+    const clamped = Math.max(0, Math.min(currentSlides.length - 1, idx));
+    currentSlideIdx = clamped;
+    const slide = currentSlides[clamped];
+
+    slideCurrentImg.src = slide.img;
+    slideCurrentImg.alt = `슬라이드 ${slide.page} (${formatTime(slide.time)})`;
+    slideCounter.textContent = `${slide.page} / ${currentSlides.length}`;
+    slideTimeBadge.textContent = formatTime(slide.time);
+
+    prevSlideBtn.disabled = clamped <= 0;
+    nextSlideBtn.disabled = clamped >= currentSlides.length - 1;
+
+    slideStrip.querySelectorAll('.slide-thumb').forEach((el, i) => {
+      const active = i === clamped;
+      el.classList.toggle('is-active', active);
+      if (active) {
+        el.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+    });
+
+    if (seekVideo && ytPlayer && typeof ytPlayer.seekTo === 'function') {
+      ytPlayer.seekTo(slide.time, true);
+    }
+  }
+
+  function updateAutoSyncButton() {
+    autoSyncBtn.classList.toggle('is-on', autoSyncEnabled);
+    autoSyncBtn.textContent = autoSyncEnabled ? '자동 싱크 ON' : '자동 싱크 OFF';
+  }
+
+  // ---- Program & Lecture UI ----
   function renderFilterTabs() {
     const tabs = [
       { id: 'all', label: '전체 프로그램', count: PROGRAMS.length },
@@ -172,7 +365,8 @@
   function showPrograms(pushUrl = true) {
     currentProgram = null;
     currentVideoId = null;
-    playerFrame.innerHTML = '';
+    destroyYouTubePlayer();
+    setupSlides(null);
     playerSection.classList.add('hidden');
     programDetailView.classList.add('hidden');
     programListView.classList.remove('hidden');
@@ -200,7 +394,8 @@
     detailDesc.textContent = found.description;
     detailCount.textContent = `${total}편`;
 
-    playerFrame.innerHTML = '';
+    destroyYouTubePlayer();
+    setupSlides(null);
     playerSection.classList.add('hidden');
     renderLectureGroups();
 
@@ -226,6 +421,7 @@
               ${group.videos
                 .map((v) => {
                   const isPlaying = currentVideoId === v.id;
+                  const hasSlides = Array.isArray(SLIDES_SYNC[v.id]) && SLIDES_SYNC[v.id].length > 0;
                   const metaText = v.duration
                     ? `${group.name} · 재생시간 ${v.duration}`
                     : group.name;
@@ -238,7 +434,10 @@
                       <div class="lecture-row__left">
                         <span class="lecture-row__icon" aria-hidden="true">▶</span>
                         <div class="lecture-row__info">
-                          <div class="lecture-row__title">${escapeHtml(v.title)}</div>
+                          <div class="lecture-row__title">
+                            ${escapeHtml(v.title)}
+                            ${hasSlides ? `<span class="lecture-slide-pill">슬라이드 싱크</span>` : ''}
+                          </div>
                           <div class="lecture-row__sub tabular-nums">${escapeHtml(metaText)}</div>
                         </div>
                       </div>
@@ -267,26 +466,20 @@
     const v = flat[idx];
     currentVideoId = v.id;
 
+    setupSlides(v.id);
+
     const ytId = extractYouTubeId(v.youtubeUrl);
     if (ytId) {
-      const embedUrl = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?rel=0&modestbranding=1`;
-      playerFrame.innerHTML = `
-        <iframe
-          src="${embedUrl}"
-          title="${escapeHtml(v.title)}"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allowfullscreen
-        ></iframe>
-      `;
+      mountYouTubePlayer(ytId);
     } else {
+      destroyYouTubePlayer();
       playerFrame.innerHTML = `
         <div class="player-empty">
           <span class="player-empty__badge">${escapeHtml(currentProgram.title)} · ${escapeHtml(v.groupName)}</span>
           <h3 class="player-empty__title">${escapeHtml(v.title)}</h3>
           <p class="player-empty__hint">
             유튜브 영상 링크가 아직 등록되지 않았습니다.<br />
-            <code>data/programs.js</code>의 <code>youtubeUrl</code> 항목에 유튜브 주소를 입력하면 바로 재생됩니다.
+            <code>data/programs.js</code>의 <code>youtubeUrl</code>에 유튜브 주소를 입력하면 우측 슬라이드와 자동 동기화됩니다.
           </p>
         </div>
       `;
@@ -316,7 +509,8 @@
 
   function closePlayer() {
     currentVideoId = null;
-    playerFrame.innerHTML = '';
+    destroyYouTubePlayer();
+    setupSlides(null);
     playerSection.classList.add('hidden');
     renderLectureGroups();
     if (currentProgram) updateHash(currentProgram.id);
@@ -342,8 +536,17 @@
   prevBtn.addEventListener('click', () => navigateVideo(-1));
   nextBtn.addEventListener('click', () => navigateVideo(1));
   document.getElementById('closePlayerBtn').addEventListener('click', closePlayer);
+
+  prevSlideBtn.addEventListener('click', () => setActiveSlide(currentSlideIdx - 1, true));
+  nextSlideBtn.addEventListener('click', () => setActiveSlide(currentSlideIdx + 1, true));
+  autoSyncBtn.addEventListener('click', () => {
+    autoSyncEnabled = !autoSyncEnabled;
+    updateAutoSyncButton();
+  });
+
   window.addEventListener('popstate', syncFromHash);
 
   // Initial Render
+  updateAutoSyncButton();
   syncFromHash();
 })();

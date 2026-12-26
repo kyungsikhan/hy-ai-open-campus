@@ -108,9 +108,40 @@
 
     <!-- Detail Content -->
     <section class="container detail-content">
-      <!-- YouTube Embed Player -->
+      <!-- YouTube Embed Player + Synced Slides -->
       <div id="playerSection" class="player-card hidden">
-        <div id="playerFrame" class="player-frame"></div>
+        <div id="playerStage" class="player-stage">
+          <div id="playerFrame" class="player-frame"></div>
+
+          <!-- Synced Slide Panel (Shown only when slides exist for this lecture) -->
+          <div id="slidePanel" class="slide-panel hidden">
+            <div class="slide-panel__header">
+              <div class="slide-panel__title-wrap">
+                <span class="slide-panel__title">강의 슬라이드</span>
+                <span id="slideTimeBadge" class="slide-panel__time tabular-nums">00:03</span>
+              </div>
+              <div class="slide-panel__actions">
+                <button type="button" id="autoSyncBtn" class="sync-toggle is-on" title="영상 재생 시점에 맞춰 슬라이드 자동 전환">
+                  자동 싱크 ON
+                </button>
+                <span id="slideCounter" class="slide-panel__counter tabular-nums">1 / 1</span>
+              </div>
+            </div>
+
+            <div class="slide-viewer">
+              <img id="slideCurrentImg" src="" alt="강의 슬라이드" class="slide-viewer__img" />
+            </div>
+
+            <div class="slide-panel__footer">
+              <button type="button" id="prevSlideBtn" class="ctrl-btn">← 이전 슬라이드</button>
+              <button type="button" id="nextSlideBtn" class="ctrl-btn">다음 슬라이드 →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide Thumbnail Strip (Quick jump to any slide & timestamp) -->
+        <div id="slideStrip" class="slide-strip hidden" aria-label="슬라이드 목록"></div>
+
         <div class="player-bar">
           <div>
             <div id="playerBarTitle" class="player-bar__title"></div>
@@ -162,6 +193,7 @@
   </footer>
 
   <script src="data/programs.js"></script>
+  <script src="data/slides-sync.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

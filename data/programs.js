@@ -9,6 +9,7 @@
  *   3) https://www.youtube.com/embed/VIDEO_ID
  *   4) VIDEO_ID (11자리 ID만 입력해도 동작)
  * - 비워두면("") "영상 준비 중" 안내가 표시됩니다.
+ * - 슬라이드 동기화 데이터는 `data/slides-sync.js`에 강의 `id`별로 자동 연결됩니다.
  */
 window.PROGRAMS_DATA = [
   {
@@ -136,17 +137,12 @@ window.PROGRAMS_DATA = [
     mascot: 'assets/hynari-ax.png',
     groups: [
       {
-        name: 'Session 1 · User Understanding',
+        name: '2026 International Conference Talks',
         videos: [
-          { id: 'axu-1', title: 'Lecture 1. 사용자 이해와 데이터 기반 인사이트', duration: '', youtubeUrl: '' },
-          { id: 'axu-2', title: 'Lecture 2. 사용자 행동 로그와 컨텍스트 분석', duration: '', youtubeUrl: '' }
-        ]
-      },
-      {
-        name: 'Session 2 · User Modeling',
-        videos: [
-          { id: 'axu-3', title: 'Lecture 3. AI 기반 사용자 모델링 및 개인화', duration: '', youtubeUrl: '' },
-          { id: 'axu-4', title: 'Lecture 4. 사용자 모델 평가와 AX 적용 사례', duration: '', youtubeUrl: '' }
+          { id: 'axu-141', title: 'TRIPLE (AAAI 2026)', duration: '10:11', youtubeUrl: '' },
+          { id: 'axu-147', title: 'QuerySwitch (CHI 2026)', duration: '09:43', youtubeUrl: '' },
+          { id: 'axu-148', title: 'CART (CHI 2026 LBW)', duration: '04:56', youtubeUrl: '' },
+          { id: 'axu-152', title: 'PALETTE (CIKM 2026)', duration: '07:27', youtubeUrl: '' }
         ]
       }
     ]
@@ -165,17 +161,12 @@ window.PROGRAMS_DATA = [
     mascot: 'assets/hynari-ax.png',
     groups: [
       {
-        name: 'Session 1 · Social Impact',
+        name: '2026 International Conference Talks',
         videos: [
-          { id: 'axp-1', title: 'Lecture 1. AI 전환과 사회·산업 구조의 변화', duration: '', youtubeUrl: '' },
-          { id: 'axp-2', title: 'Lecture 2. 인공지능 신뢰성, 편향성 및 윤리 이슈', duration: '', youtubeUrl: '' }
-        ]
-      },
-      {
-        name: 'Session 2 · AI Policy & Governance',
-        videos: [
-          { id: 'axp-3', title: 'Lecture 3. 글로벌 AI 법제 및 거버넌스 동향', duration: '', youtubeUrl: '' },
-          { id: 'axp-4', title: 'Lecture 4. 지속가능한 AI 정책과 미래 과제', duration: '', youtubeUrl: '' }
+          { id: 'axp-145', title: 'Deceptive Persuasion (CHI 2026)', duration: '09:50', youtubeUrl: '' },
+          { id: 'axp-146', title: 'LAPS (CHI 2026)', duration: '09:46', youtubeUrl: '' },
+          { id: 'axp-151', title: 'Ethical Value Misalignment (CIKM 2026)', duration: '08:56', youtubeUrl: '' },
+          { id: 'axp-153', title: 'TIGRIS (EMNLP 2026)', duration: '07:24', youtubeUrl: '' }
         ]
       }
     ]
@@ -194,17 +185,9 @@ window.PROGRAMS_DATA = [
     mascot: 'assets/hynari-ax.png',
     groups: [
       {
-        name: 'Session 1 · Data Sensing Basics',
+        name: '2026 International Conference Talks',
         videos: [
-          { id: 'axs-1', title: 'Lecture 1. 지능형 센싱 시스템과 데이터 파이프라인', duration: '', youtubeUrl: '' },
-          { id: 'axs-2', title: 'Lecture 2. 시계열·멀티모달 센서 데이터 전처리', duration: '', youtubeUrl: '' }
-        ]
-      },
-      {
-        name: 'Session 2 · AI Sensing Applications',
-        videos: [
-          { id: 'axs-3', title: 'Lecture 3. 딥러닝 기반 상황 인지 및 패턴 분석', duration: '', youtubeUrl: '' },
-          { id: 'axs-4', title: 'Lecture 4. 실환경 AI 센싱 응용 사례', duration: '', youtubeUrl: '' }
+          { id: 'axs-150', title: 'CLAPS (UbiComp 2026)', duration: '06:56', youtubeUrl: '' }
         ]
       }
     ]
