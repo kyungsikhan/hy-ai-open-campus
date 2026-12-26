@@ -39,6 +39,7 @@
   const playerBarMeta = document.getElementById('playerBarMeta');
   const prevBtn = document.getElementById('prevBtn');
   const nextBtn = document.getElementById('nextBtn');
+  const fullscreenBtn = document.getElementById('fullscreenBtn');
 
   const slidePanel = document.getElementById('slidePanel');
   const slideStrip = document.getElementById('slideStrip');
@@ -421,7 +422,6 @@
               ${group.videos
                 .map((v) => {
                   const isPlaying = currentVideoId === v.id;
-                  const hasSlides = Array.isArray(SLIDES_SYNC[v.id]) && SLIDES_SYNC[v.id].length > 0;
                   const metaText = v.duration
                     ? `${group.name} · 재생시간 ${v.duration}`
                     : group.name;
@@ -436,7 +436,6 @@
                         <div class="lecture-row__info">
                           <div class="lecture-row__title">
                             ${escapeHtml(v.title)}
-                            ${hasSlides ? `<span class="lecture-slide-pill">슬라이드 싱크</span>` : ''}
                           </div>
                           <div class="lecture-row__sub tabular-nums">${escapeHtml(metaText)}</div>
                         </div>
@@ -508,12 +507,38 @@
   }
 
   function closePlayer() {
+    if (document.fullscreenElement === playerSection || document.webkitFullscreenElement === playerSection) {
+      exitFullscreen();
+    }
     currentVideoId = null;
     destroyYouTubePlayer();
     setupSlides(null);
     playerSection.classList.add('hidden');
     renderLectureGroups();
     if (currentProgram) updateHash(currentProgram.id);
+  }
+
+  function isPlayerFullscreen() {
+    return document.fullscreenElement === playerSection || document.webkitFullscreenElement === playerSection;
+  }
+
+  function exitFullscreen() {
+    if (document.exitFullscreen) document.exitFullscreen();
+    else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+  }
+
+  function toggleFullscreen() {
+    if (isPlayerFullscreen()) {
+      exitFullscreen();
+    } else if (playerSection.requestFullscreen) {
+      playerSection.requestFullscreen();
+    } else if (playerSection.webkitRequestFullscreen) {
+      playerSection.webkitRequestFullscreen();
+    }
+  }
+
+  function updateFullscreenButton() {
+    fullscreenBtn.textContent = isPlayerFullscreen() ? '⛶ 전체화면 종료' : '⛶ 전체화면';
   }
 
   function syncFromHash() {
@@ -536,6 +561,9 @@
   prevBtn.addEventListener('click', () => navigateVideo(-1));
   nextBtn.addEventListener('click', () => navigateVideo(1));
   document.getElementById('closePlayerBtn').addEventListener('click', closePlayer);
+  fullscreenBtn.addEventListener('click', toggleFullscreen);
+  document.addEventListener('fullscreenchange', updateFullscreenButton);
+  document.addEventListener('webkitfullscreenchange', updateFullscreenButton);
 
   prevSlideBtn.addEventListener('click', () => setActiveSlide(currentSlideIdx - 1, true));
   nextSlideBtn.addEventListener('click', () => setActiveSlide(currentSlideIdx + 1, true));
