@@ -28,50 +28,50 @@ window.PROGRAMS_DATA = [
       {
         name: 'Week 1',
         videos: [
-          { id: 'ml-1', title: 'w1 - Part 1', duration: '', youtubeUrl: '' },
-          { id: 'ml-2', title: 'w1 - Part 2', duration: '', youtubeUrl: '' }
+          { id: 'ml-1', title: 'Part 1. 파이썬 기초 (Python Basics)', duration: '36:20', youtubeUrl: '' },
+          { id: 'ml-2', title: 'Part 2. 파이썬 자료구조와 컴프리헨션', duration: '42:51', youtubeUrl: '' }
         ]
       },
       {
         name: 'Week 2',
         videos: [
-          { id: 'ml-3', title: 'w2 - Part 1', duration: '', youtubeUrl: '' },
-          { id: 'ml-4', title: 'w2 - Part 2', duration: '', youtubeUrl: '' }
+          { id: 'ml-3', title: 'Part 1. 기초통계 (Basic Statistics)', duration: '63:42', youtubeUrl: '' },
+          { id: 'ml-4', title: 'Part 2. 머신러닝과 딥러닝 입문 (Introduction to ML & DL)', duration: '37:23', youtubeUrl: '' }
         ]
       },
       {
         name: 'Week 3',
         videos: [
-          { id: 'ml-5', title: 'w3 - Part 1', duration: '', youtubeUrl: '' },
-          { id: 'ml-6', title: 'w3 - Part 2', duration: '', youtubeUrl: '' }
+          { id: 'ml-5', title: 'Part 1. 선형 분류기 (Linear Classifier)', duration: '29:43', youtubeUrl: '' },
+          { id: 'ml-6', title: 'Part 2. 손실 함수와 다중 클래스 SVM (Multiclass SVM Loss)', duration: '29:20', youtubeUrl: '' }
         ]
       },
       {
         name: 'Week 4',
         videos: [
-          { id: 'ml-7', title: 'w4 - Part 1', duration: '', youtubeUrl: '' },
-          { id: 'ml-8', title: 'w4 - Part 2', duration: '', youtubeUrl: '' }
+          { id: 'ml-7', title: 'Part 1. 신경망 기초 I (Neural Networks I)', duration: '23:19', youtubeUrl: '' },
+          { id: 'ml-8', title: 'Part 2. 신경망 기초 II — 계층 구조와 편향', duration: '31:27', youtubeUrl: '' }
         ]
       },
       {
         name: 'Week 5',
         videos: [
-          { id: 'ml-9', title: 'w5 - Part 1', duration: '', youtubeUrl: '' },
-          { id: 'ml-10', title: 'w5 - Part 2', duration: '', youtubeUrl: '' }
+          { id: 'ml-9', title: 'Part 1. 최적화 이론 (Optimization)', duration: '42:00', youtubeUrl: '' },
+          { id: 'ml-10', title: 'Part 2. 미니배치 경사하강법 (Mini-Batch Gradient Descent)', duration: '48:43', youtubeUrl: '' }
         ]
       },
       {
         name: 'Week 6',
         videos: [
-          { id: 'ml-11', title: 'w6 - Part 1', duration: '', youtubeUrl: '' },
-          { id: 'ml-12', title: 'w6 - Part 2', duration: '', youtubeUrl: '' }
+          { id: 'ml-11', title: 'Part 1. 지도학습 (Supervised Learning)', duration: '28:14', youtubeUrl: '' },
+          { id: 'ml-12', title: 'Part 2. 서포트 벡터 머신 (Support Vector Machine)', duration: '38:59', youtubeUrl: '' }
         ]
       },
       {
         name: 'Week 7',
         videos: [
-          { id: 'ml-13', title: 'w7 - Part 1', duration: '', youtubeUrl: '' },
-          { id: 'ml-14', title: 'w7 - Part 2', duration: '', youtubeUrl: '' }
+          { id: 'ml-13', title: 'Part 1. 비지도학습 (Unsupervised Learning)', duration: '31:54', youtubeUrl: '' },
+          { id: 'ml-14', title: 'Part 2. 밀도 기반 클러스터링 (DBSCAN)', duration: '33:24', youtubeUrl: '' }
         ]
       }
     ]
@@ -92,33 +92,33 @@ window.PROGRAMS_DATA = [
       {
         name: 'Class #1',
         videos: [
-          { id: 'hcai-1', title: 'Class #1 - Part 1', duration: '', youtubeUrl: '' },
-          { id: 'hcai-2', title: 'Class #1 - Part 2', duration: '', youtubeUrl: '' },
-          { id: 'hcai-3', title: 'Class #1 - Part 3', duration: '', youtubeUrl: '' }
+          { id: 'hcai-1', title: 'Part 1. 강의 소개 (Class Introduction)', duration: '47:12', youtubeUrl: '' },
+          { id: 'hcai-2', title: 'Part 2. 인공지능과 HCI (Artificial Intelligence and HCI)', duration: '51:07', youtubeUrl: '' },
+          { id: 'hcai-3', title: 'Part 3. 지능형 시스템의 이해 (Intelligence Systems)', duration: '48:25', youtubeUrl: '' }
         ]
       },
       {
         name: 'Class #2',
         videos: [
-          { id: 'hcai-4', title: 'Class #2 - Part 1', duration: '', youtubeUrl: '' },
-          { id: 'hcai-5', title: 'Class #2 - Part 2', duration: '', youtubeUrl: '' },
-          { id: 'hcai-6', title: 'Class #2 - Part 3', duration: '', youtubeUrl: '' }
+          { id: 'hcai-4', title: 'Part 1. 사용자 특성화와 로그 모델링 (User Characterization & Modeling)', duration: '49:29', youtubeUrl: '' },
+          { id: 'hcai-5', title: 'Part 2. 추천 시스템과 사용자 모델링 사례', duration: '50:31', youtubeUrl: '' },
+          { id: 'hcai-6', title: 'Part 3. 데이터 전처리와 불균형 처리 기법 (Preprocessing Techniques)', duration: '54:46', youtubeUrl: '' }
         ]
       },
       {
         name: 'Class #3',
         videos: [
-          { id: 'hcai-7', title: 'Class #3 - Part 1', duration: '', youtubeUrl: '' },
-          { id: 'hcai-8', title: 'Class #3 - Part 2', duration: '', youtubeUrl: '' },
-          { id: 'hcai-9', title: 'Class #3 - Part 3', duration: '', youtubeUrl: '' }
+          { id: 'hcai-7', title: 'Part 1. 사용자 참여도 이해 (User Engagement)', duration: '52:21', youtubeUrl: '' },
+          { id: 'hcai-8', title: 'Part 2. 기술과 사용자의 연결 (Technology and User Connection)', duration: '48:07', youtubeUrl: '' },
+          { id: 'hcai-9', title: 'Part 3. 신호 기반 상황 인지 (Context-Awareness from Signals)', duration: '54:04', youtubeUrl: '' }
         ]
       },
       {
         name: 'Class #4',
         videos: [
-          { id: 'hcai-10', title: 'Class #4 - Part 1', duration: '', youtubeUrl: '' },
-          { id: 'hcai-11', title: 'Class #4 - Part 2', duration: '', youtubeUrl: '' },
-          { id: 'hcai-12', title: 'Class #4 - Part 3', duration: '', youtubeUrl: '' }
+          { id: 'hcai-10', title: 'Part 1. 다양한 관점에서의 데이터와 AI', duration: '52:56', youtubeUrl: '' },
+          { id: 'hcai-11', title: 'Part 2. AI 편향 사례 분석 — 젠더 편향 (Gender Bias)', duration: '48:39', youtubeUrl: '' },
+          { id: 'hcai-12', title: 'Part 3. AGI의 사회적 위험과 종합 토론', duration: '45:05', youtubeUrl: '' }
         ]
       }
     ]
@@ -139,10 +139,10 @@ window.PROGRAMS_DATA = [
       {
         name: '2026 International Conference Talks',
         videos: [
-          { id: 'axu-141', title: 'TRIPLE (AAAI 2026)', duration: '10:11', youtubeUrl: '' },
-          { id: 'axu-147', title: 'QuerySwitch (CHI 2026)', duration: '09:43', youtubeUrl: '' },
-          { id: 'axu-148', title: 'CART (CHI 2026 LBW)', duration: '04:56', youtubeUrl: '' },
-          { id: 'axu-152', title: 'PALETTE (CIKM 2026)', duration: '07:27', youtubeUrl: '' }
+          { id: 'axu-141', title: '사회심리학 이론 기반 LLM 개인화 프레임워크 — TRIPLE (AAAI 2026)', duration: '10:11', youtubeUrl: '' },
+          { id: 'axu-147', title: 'LLM 모호성 조절을 통한 디자인 프로세스 지원 — QuerySwitch (CHI 2026)', duration: '09:43', youtubeUrl: '' },
+          { id: 'axu-148', title: 'LLM 기반 맥락 인식 개인화 경로 탐색 — CART (CHI 2026 LBW)', duration: '04:56', youtubeUrl: '' },
+          { id: 'axu-152', title: '사용자 행동 단서 기반 가치 추론 및 개인화 — PALETTE (CIKM 2026)', duration: '07:27', youtubeUrl: '' }
         ]
       }
     ]
@@ -163,10 +163,10 @@ window.PROGRAMS_DATA = [
       {
         name: '2026 International Conference Talks',
         videos: [
-          { id: 'axp-145', title: 'Deceptive Persuasion (CHI 2026)', duration: '09:50', youtubeUrl: '' },
-          { id: 'axp-146', title: 'LAPS (CHI 2026)', duration: '09:46', youtubeUrl: '' },
-          { id: 'axp-151', title: 'Ethical Value Misalignment (CIKM 2026)', duration: '08:56', youtubeUrl: '' },
-          { id: 'axp-153', title: 'TIGRIS (EMNLP 2026)', duration: '07:24', youtubeUrl: '' }
+          { id: 'axp-145', title: 'LLM의 기만적 설득 전략 분류 및 대규모 실증 연구 (CHI 2026)', duration: '09:50', youtubeUrl: '' },
+          { id: 'axp-146', title: 'LLM을 활용한 공공 설문 데이터 통계 분석 자동화 — LAPS (CHI 2026)', duration: '09:46', youtubeUrl: '' },
+          { id: 'axp-151', title: 'LLM 기반 인간 시뮬레이션의 윤리적 가치 불일치 분석 (CIKM 2026)', duration: '08:56', youtubeUrl: '' },
+          { id: 'axp-153', title: '정책 지식그래프와 변화이론 기반 정책 영향 시뮬레이션 — TIGRIS (EMNLP 2026)', duration: '07:24', youtubeUrl: '' }
         ]
       }
     ]
@@ -187,7 +187,7 @@ window.PROGRAMS_DATA = [
       {
         name: '2026 International Conference Talks',
         videos: [
-          { id: 'axs-150', title: 'CLAPS (UbiComp 2026)', duration: '06:56', youtubeUrl: 'https://www.youtube.com/watch?v=XbH2cvIr4xs' }
+          { id: 'axs-150', title: '인지행동 이론 기반 VR 사회불안 예측 멀티 LLM 프레임워크 — CLAPS (UbiComp 2026)', duration: '06:56', youtubeUrl: 'https://www.youtube.com/watch?v=XbH2cvIr4xs' }
         ]
       }
     ]
