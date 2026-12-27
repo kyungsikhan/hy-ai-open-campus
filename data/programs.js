@@ -187,7 +187,7 @@ window.PROGRAMS_DATA = [
       {
         name: '2026 International Conference Talks',
         videos: [
-          { id: 'axs-150', title: 'CLAPS (UbiComp 2026)', duration: '06:56', youtubeUrl: '' }
+          { id: 'axs-150', title: 'CLAPS (UbiComp 2026)', duration: '06:56', youtubeUrl: 'https://www.youtube.com/watch?v=XbH2cvIr4xs' }
         ]
       }
     ]
