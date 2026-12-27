@@ -26,52 +26,52 @@ window.PROGRAMS_DATA = [
     mascot: 'assets/hynari.png',
     groups: [
       {
-        name: 'Week 1',
+        name: '1주차 · 파이썬 기초',
         videos: [
-          { id: 'ml-1', title: 'Part 1. 파이썬 기초 (Python Basics)', duration: '36:20', youtubeUrl: '' },
-          { id: 'ml-2', title: 'Part 2. 파이썬 자료구조와 컴프리헨션', duration: '42:51', youtubeUrl: '' }
+          { id: 'ml-1', title: '파이썬 기초 문법과 핵심 개념 (Python Basics)', duration: '36:20', youtubeUrl: '' },
+          { id: 'ml-2', title: '파이썬 자료구조와 컴프리헨션', duration: '42:51', youtubeUrl: '' }
         ]
       },
       {
-        name: 'Week 2',
+        name: '2주차 · 기초통계와 머신러닝 입문',
         videos: [
-          { id: 'ml-3', title: 'Part 1. 기초통계 (Basic Statistics)', duration: '63:42', youtubeUrl: '' },
-          { id: 'ml-4', title: 'Part 2. 머신러닝과 딥러닝 입문 (Introduction to ML & DL)', duration: '37:23', youtubeUrl: '' }
+          { id: 'ml-3', title: '머신러닝을 위한 기초통계 (Basic Statistics)', duration: '63:42', youtubeUrl: '' },
+          { id: 'ml-4', title: '머신러닝과 딥러닝 입문 (Introduction to ML & DL)', duration: '37:23', youtubeUrl: '' }
         ]
       },
       {
-        name: 'Week 3',
+        name: '3주차 · 선형 분류기',
         videos: [
-          { id: 'ml-5', title: 'Part 1. 선형 분류기 (Linear Classifier)', duration: '29:43', youtubeUrl: '' },
-          { id: 'ml-6', title: 'Part 2. 손실 함수와 다중 클래스 SVM (Multiclass SVM Loss)', duration: '29:20', youtubeUrl: '' }
+          { id: 'ml-5', title: '선형 분류기의 원리 (Linear Classifier)', duration: '29:43', youtubeUrl: '' },
+          { id: 'ml-6', title: '손실 함수와 다중 클래스 SVM (Multiclass SVM Loss)', duration: '29:20', youtubeUrl: '' }
         ]
       },
       {
-        name: 'Week 4',
+        name: '4주차 · 신경망 기초',
         videos: [
-          { id: 'ml-7', title: 'Part 1. 신경망 기초 I (Neural Networks I)', duration: '23:19', youtubeUrl: '' },
-          { id: 'ml-8', title: 'Part 2. 신경망 기초 II — 계층 구조와 편향', duration: '31:27', youtubeUrl: '' }
+          { id: 'ml-7', title: '인공신경망의 구조와 원리 (Neural Networks I)', duration: '23:19', youtubeUrl: '' },
+          { id: 'ml-8', title: '다층 신경망의 계층 구조와 편향 (Neural Networks II)', duration: '31:27', youtubeUrl: '' }
         ]
       },
       {
-        name: 'Week 5',
+        name: '5주차 · 최적화와 역전파',
         videos: [
-          { id: 'ml-9', title: 'Part 1. 최적화 이론 (Optimization)', duration: '42:00', youtubeUrl: '' },
-          { id: 'ml-10', title: 'Part 2. 미니배치 경사하강법 (Mini-Batch Gradient Descent)', duration: '48:43', youtubeUrl: '' }
+          { id: 'ml-9', title: '손실 최소화와 최적화 이론 (Optimization)', duration: '42:00', youtubeUrl: '' },
+          { id: 'ml-10', title: '미니배치 경사하강법과 역전파 (Backpropagation)', duration: '48:43', youtubeUrl: '' }
         ]
       },
       {
-        name: 'Week 6',
+        name: '6주차 · 지도학습',
         videos: [
-          { id: 'ml-11', title: 'Part 1. 지도학습 (Supervised Learning)', duration: '28:14', youtubeUrl: '' },
-          { id: 'ml-12', title: 'Part 2. 서포트 벡터 머신 (Support Vector Machine)', duration: '38:59', youtubeUrl: '' }
+          { id: 'ml-11', title: '지도학습의 개념과 주요 모델 (Supervised Learning)', duration: '28:14', youtubeUrl: '' },
+          { id: 'ml-12', title: '서포트 벡터 머신과 결정 경계 (Support Vector Machine)', duration: '38:59', youtubeUrl: '' }
         ]
       },
       {
-        name: 'Week 7',
+        name: '7주차 · 비지도학습과 모델 평가',
         videos: [
-          { id: 'ml-13', title: 'Part 1. 비지도학습 (Unsupervised Learning)', duration: '31:54', youtubeUrl: '' },
-          { id: 'ml-14', title: 'Part 2. 밀도 기반 클러스터링 (DBSCAN)', duration: '33:24', youtubeUrl: '' }
+          { id: 'ml-13', title: '비지도학습과 군집 분석 (Unsupervised Learning)', duration: '31:54', youtubeUrl: '' },
+          { id: 'ml-14', title: '밀도 기반 클러스터링(DBSCAN)과 모델 평가 (Model Evaluation)', duration: '33:24', youtubeUrl: '' }
         ]
       }
     ]
@@ -90,35 +90,35 @@ window.PROGRAMS_DATA = [
     mascot: 'assets/hynari.png',
     groups: [
       {
-        name: 'Class #1',
+        name: '1강 · 인간중심 AI와 지능형 시스템',
         videos: [
-          { id: 'hcai-1', title: 'Part 1. 강의 소개 (Class Introduction)', duration: '47:12', youtubeUrl: '' },
-          { id: 'hcai-2', title: 'Part 2. 인공지능과 HCI (Artificial Intelligence and HCI)', duration: '51:07', youtubeUrl: '' },
-          { id: 'hcai-3', title: 'Part 3. 지능형 시스템의 이해 (Intelligence Systems)', duration: '48:25', youtubeUrl: '' }
+          { id: 'hcai-1', title: '강의 소개 및 오리엔테이션 (Class Introduction)', duration: '47:12', youtubeUrl: '' },
+          { id: 'hcai-2', title: '인공지능과 인간-컴퓨터 상호작용 (AI and HCI)', duration: '51:07', youtubeUrl: '' },
+          { id: 'hcai-3', title: '지능형 시스템의 이해 (Intelligence Systems)', duration: '48:25', youtubeUrl: '' }
         ]
       },
       {
-        name: 'Class #2',
+        name: '2강 · 사용자 모델링과 데이터 전처리',
         videos: [
-          { id: 'hcai-4', title: 'Part 1. 사용자 특성화와 로그 모델링 (User Characterization & Modeling)', duration: '49:29', youtubeUrl: '' },
-          { id: 'hcai-5', title: 'Part 2. 추천 시스템과 사용자 모델링 사례', duration: '50:31', youtubeUrl: '' },
-          { id: 'hcai-6', title: 'Part 3. 데이터 전처리와 불균형 처리 기법 (Preprocessing Techniques)', duration: '54:46', youtubeUrl: '' }
+          { id: 'hcai-4', title: '사용자 특성화와 로그 모델링 (User Characterization & Modeling)', duration: '49:29', youtubeUrl: '' },
+          { id: 'hcai-5', title: '추천 시스템과 사용자 모델링 사례', duration: '50:31', youtubeUrl: '' },
+          { id: 'hcai-6', title: '데이터 전처리와 불균형 처리 기법 (Preprocessing Techniques)', duration: '54:46', youtubeUrl: '' }
         ]
       },
       {
-        name: 'Class #3',
+        name: '3강 · 사용자 참여도와 상황 인지',
         videos: [
-          { id: 'hcai-7', title: 'Part 1. 사용자 참여도 이해 (User Engagement)', duration: '52:21', youtubeUrl: '' },
-          { id: 'hcai-8', title: 'Part 2. 기술과 사용자의 연결 (Technology and User Connection)', duration: '48:07', youtubeUrl: '' },
-          { id: 'hcai-9', title: 'Part 3. 신호 기반 상황 인지 (Context-Awareness from Signals)', duration: '54:04', youtubeUrl: '' }
+          { id: 'hcai-7', title: '사용자 참여도의 이해 (User Engagement)', duration: '52:21', youtubeUrl: '' },
+          { id: 'hcai-8', title: '기술과 사용자의 연결 구조 (Technology and User Connection)', duration: '48:07', youtubeUrl: '' },
+          { id: 'hcai-9', title: '신호 기반 상황 인지 (Context-Awareness from Signals)', duration: '54:04', youtubeUrl: '' }
         ]
       },
       {
-        name: 'Class #4',
+        name: '4강 · AI 윤리, 편향과 사회적 영향',
         videos: [
-          { id: 'hcai-10', title: 'Part 1. 다양한 관점에서의 데이터와 AI', duration: '52:56', youtubeUrl: '' },
-          { id: 'hcai-11', title: 'Part 2. AI 편향 사례 분석 — 젠더 편향 (Gender Bias)', duration: '48:39', youtubeUrl: '' },
-          { id: 'hcai-12', title: 'Part 3. AGI의 사회적 위험과 종합 토론', duration: '45:05', youtubeUrl: '' }
+          { id: 'hcai-10', title: '다양한 관점에서의 데이터와 AI', duration: '52:56', youtubeUrl: '' },
+          { id: 'hcai-11', title: 'AI 편향 사례 분석 — 젠더 편향 (Gender Bias)', duration: '48:39', youtubeUrl: '' },
+          { id: 'hcai-12', title: 'AGI의 사회적 위험과 종합 토론', duration: '45:05', youtubeUrl: '' }
         ]
       }
     ]
