@@ -139,10 +139,10 @@ window.PROGRAMS_DATA = [
       {
         name: '2026 International Conference Talks',
         videos: [
-          { id: 'axu-141', title: '사회심리학 이론 기반 LLM 개인화 프레임워크 — TRIPLE (AAAI 2026)', duration: '10:11', youtubeUrl: '' },
-          { id: 'axu-147', title: 'LLM 모호성 조절을 통한 디자인 프로세스 지원 — QuerySwitch (CHI 2026)', duration: '09:43', youtubeUrl: '' },
-          { id: 'axu-148', title: 'LLM 기반 맥락 인식 개인화 경로 탐색 — CART (CHI 2026 LBW)', duration: '04:56', youtubeUrl: '' },
-          { id: 'axu-152', title: '사용자 행동 단서 기반 가치 추론 및 개인화 — PALETTE (CIKM 2026)', duration: '07:27', youtubeUrl: '' }
+          { id: 'axu-141', title: '사회심리학 이론 기반 LLM 개인화 프레임워크 (AAAI 2026)', duration: '10:11', youtubeUrl: '' },
+          { id: 'axu-147', title: 'LLM 모호성 조절을 통한 디자인 프로세스 지원 (CHI 2026)', duration: '09:43', youtubeUrl: '' },
+          { id: 'axu-148', title: 'LLM 기반 맥락 인식 개인화 경로 탐색 (CHI 2026 LBW)', duration: '04:56', youtubeUrl: '' },
+          { id: 'axu-152', title: '사용자 행동 단서 기반 가치 추론 및 개인화 (CIKM 2026)', duration: '07:27', youtubeUrl: '' }
         ]
       }
     ]
@@ -164,9 +164,9 @@ window.PROGRAMS_DATA = [
         name: '2026 International Conference Talks',
         videos: [
           { id: 'axp-145', title: 'LLM의 기만적 설득 전략 분류 및 대규모 실증 연구 (CHI 2026)', duration: '09:50', youtubeUrl: '' },
-          { id: 'axp-146', title: 'LLM을 활용한 공공 설문 데이터 통계 분석 자동화 — LAPS (CHI 2026)', duration: '09:46', youtubeUrl: '' },
+          { id: 'axp-146', title: 'LLM을 활용한 공공 설문 데이터 통계 분석 자동화 (CHI 2026)', duration: '09:46', youtubeUrl: '' },
           { id: 'axp-151', title: 'LLM 기반 인간 시뮬레이션의 윤리적 가치 불일치 분석 (CIKM 2026)', duration: '08:56', youtubeUrl: '' },
-          { id: 'axp-153', title: '정책 지식그래프와 변화이론 기반 정책 영향 시뮬레이션 — TIGRIS (EMNLP 2026)', duration: '07:24', youtubeUrl: '' }
+          { id: 'axp-153', title: '정책 지식그래프와 변화이론 기반 정책 영향 시뮬레이션 (EMNLP 2026)', duration: '07:24', youtubeUrl: '' }
         ]
       }
     ]
@@ -187,7 +187,7 @@ window.PROGRAMS_DATA = [
       {
         name: '2026 International Conference Talks',
         videos: [
-          { id: 'axs-150', title: '인지행동 이론 기반 VR 사회불안 예측 멀티 LLM 프레임워크 — CLAPS (UbiComp 2026)', duration: '06:56', youtubeUrl: 'https://www.youtube.com/watch?v=XbH2cvIr4xs' }
+          { id: 'axs-150', title: '인지행동 이론 기반 VR 사회불안 예측 멀티 LLM 프레임워크 (UbiComp 2026)', duration: '06:56', youtubeUrl: 'https://www.youtube.com/watch?v=XbH2cvIr4xs' }
         ]
       }
     ]
