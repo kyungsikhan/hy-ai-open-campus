@@ -159,7 +159,11 @@
         cc_lang_pref: 'ko'
       },
       events: {
+        onReady: () => {
+          syncSlideToVideoTime();
+        },
         onStateChange: (e) => {
+          syncSlideToVideoTime();
           if (e.data === window.YT.PlayerState.PLAYING) {
             startSyncLoop();
           } else {
@@ -170,23 +174,27 @@
     });
   }
 
+  function syncSlideToVideoTime() {
+    if (!autoSyncEnabled || !ytPlayer || typeof ytPlayer.getCurrentTime !== 'function' || currentSlides.length === 0) return;
+    const t = ytPlayer.getCurrentTime();
+    let matchedIdx = -1;
+    let bestTime = -1;
+    for (let i = 0; i < currentSlides.length; i++) {
+      const st = currentSlides[i].time;
+      if (st === null || st === undefined) continue;
+      if (st <= t + 0.25 && st > bestTime) {
+        bestTime = st;
+        matchedIdx = i;
+      }
+    }
+    if (matchedIdx !== -1 && matchedIdx !== currentSlideIdx) {
+      setActiveSlide(matchedIdx, false);
+    }
+  }
+
   function startSyncLoop() {
     if (syncTimer || currentSlides.length === 0) return;
-    syncTimer = setInterval(() => {
-      if (!autoSyncEnabled || !ytPlayer || typeof ytPlayer.getCurrentTime !== 'function') return;
-      const t = ytPlayer.getCurrentTime();
-      let matchedIdx = 0;
-      for (let i = 0; i < currentSlides.length; i++) {
-        if (currentSlides[i].time <= t + 0.3) {
-          matchedIdx = i;
-        } else {
-          break;
-        }
-      }
-      if (matchedIdx !== currentSlideIdx) {
-        setActiveSlide(matchedIdx, false);
-      }
-    }, 250);
+    syncTimer = setInterval(syncSlideToVideoTime, 250);
   }
 
   function stopSyncLoop() {
@@ -220,7 +228,7 @@
             <img src="${escapeHtml(s.img)}" alt="슬라이드 ${s.page}" loading="lazy" class="slide-thumb__img" />
             <div class="slide-thumb__meta tabular-nums">
               <span>P.${s.page}</span>
-              <span>${formatTime(s.time)}</span>
+              <span>${s.time !== null && s.time !== undefined ? formatTime(s.time) : '—'}</span>
             </div>
           </button>
         `
@@ -243,10 +251,11 @@
     currentSlideIdx = clamped;
     const slide = currentSlides[clamped];
 
+    const hasTime = slide.time !== null && slide.time !== undefined;
     slideCurrentImg.src = slide.img;
-    slideCurrentImg.alt = `슬라이드 ${slide.page} (${formatTime(slide.time)})`;
+    slideCurrentImg.alt = hasTime ? `슬라이드 ${slide.page} (${formatTime(slide.time)})` : `슬라이드 ${slide.page}`;
     slideCounter.textContent = `${slide.page} / ${currentSlides.length}`;
-    slideTimeBadge.textContent = formatTime(slide.time);
+    slideTimeBadge.textContent = hasTime ? formatTime(slide.time) : '참고 슬라이드';
 
     prevSlideBtn.disabled = clamped <= 0;
     nextSlideBtn.disabled = clamped >= currentSlides.length - 1;
@@ -259,7 +268,7 @@
       }
     });
 
-    if (seekVideo && ytPlayer && typeof ytPlayer.seekTo === 'function') {
+    if (seekVideo && hasTime && ytPlayer && typeof ytPlayer.seekTo === 'function') {
       ytPlayer.seekTo(slide.time, true);
     }
   }

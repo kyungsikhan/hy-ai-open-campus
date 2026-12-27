@@ -18,12 +18,12 @@ window.SLIDES_SYNC = {
     },
     {
       "page": 4,
-      "time": 28,
+      "time": 40,
       "img": "assets/slides/axu-141/slide_04.webp"
     },
     {
       "page": 5,
-      "time": 40,
+      "time": 46,
       "img": "assets/slides/axu-141/slide_05.webp"
     },
     {
@@ -48,12 +48,12 @@ window.SLIDES_SYNC = {
     },
     {
       "page": 10,
-      "time": 92,
+      "time": 100,
       "img": "assets/slides/axu-141/slide_10.webp"
     },
     {
       "page": 11,
-      "time": 92,
+      "time": 108,
       "img": "assets/slides/axu-141/slide_11.webp"
     },
     {
@@ -63,7 +63,7 @@ window.SLIDES_SYNC = {
     },
     {
       "page": 13,
-      "time": 115,
+      "time": 123,
       "img": "assets/slides/axu-141/slide_13.webp"
     },
     {
@@ -73,7 +73,7 @@ window.SLIDES_SYNC = {
     },
     {
       "page": 15,
-      "time": 132,
+      "time": null,
       "img": "assets/slides/axu-141/slide_15.webp"
     },
     {
@@ -123,12 +123,12 @@ window.SLIDES_SYNC = {
     },
     {
       "page": 25,
-      "time": 246,
+      "time": 257,
       "img": "assets/slides/axu-141/slide_25.webp"
     },
     {
       "page": 26,
-      "time": 257,
+      "time": 266,
       "img": "assets/slides/axu-141/slide_26.webp"
     },
     {
@@ -148,37 +148,37 @@ window.SLIDES_SYNC = {
     },
     {
       "page": 30,
-      "time": 316,
+      "time": 329,
       "img": "assets/slides/axu-141/slide_30.webp"
     },
     {
       "page": 31,
-      "time": 316,
+      "time": 335,
       "img": "assets/slides/axu-141/slide_31.webp"
     },
     {
       "page": 32,
-      "time": 335,
+      "time": 344,
       "img": "assets/slides/axu-141/slide_32.webp"
     },
     {
       "page": 33,
-      "time": 335,
+      "time": 357,
       "img": "assets/slides/axu-141/slide_33.webp"
     },
     {
       "page": 34,
-      "time": 335,
+      "time": 366,
       "img": "assets/slides/axu-141/slide_34.webp"
     },
     {
       "page": 35,
-      "time": 366,
+      "time": 373,
       "img": "assets/slides/axu-141/slide_35.webp"
     },
     {
       "page": 36,
-      "time": 366,
+      "time": null,
       "img": "assets/slides/axu-141/slide_36.webp"
     },
     {
@@ -188,12 +188,12 @@ window.SLIDES_SYNC = {
     },
     {
       "page": 38,
-      "time": 406,
+      "time": 414,
       "img": "assets/slides/axu-141/slide_38.webp"
     },
     {
       "page": 39,
-      "time": 414,
+      "time": 421,
       "img": "assets/slides/axu-141/slide_39.webp"
     },
     {
@@ -213,12 +213,12 @@ window.SLIDES_SYNC = {
     },
     {
       "page": 43,
-      "time": 463,
+      "time": 467,
       "img": "assets/slides/axu-141/slide_43.webp"
     },
     {
       "page": 44,
-      "time": 467,
+      "time": 477,
       "img": "assets/slides/axu-141/slide_44.webp"
     },
     {
@@ -233,17 +233,17 @@ window.SLIDES_SYNC = {
     },
     {
       "page": 47,
-      "time": 502,
+      "time": 516,
       "img": "assets/slides/axu-141/slide_47.webp"
     },
     {
       "page": 48,
-      "time": 502,
+      "time": 526,
       "img": "assets/slides/axu-141/slide_48.webp"
     },
     {
       "page": 49,
-      "time": 502,
+      "time": 535,
       "img": "assets/slides/axu-141/slide_49.webp"
     },
     {
@@ -258,7 +258,7 @@ window.SLIDES_SYNC = {
     },
     {
       "page": 52,
-      "time": 560,
+      "time": 569,
       "img": "assets/slides/axu-141/slide_52.webp"
     },
     {
@@ -268,7 +268,7 @@ window.SLIDES_SYNC = {
     },
     {
       "page": 54,
-      "time": 574,
+      "time": 580,
       "img": "assets/slides/axu-141/slide_54.webp"
     },
     {
@@ -295,7 +295,7 @@ window.SLIDES_SYNC = {
     },
     {
       "page": 3,
-      "time": 21,
+      "time": null,
       "img": "assets/slides/axu-147/slide_03.webp"
     },
     {
@@ -305,7 +305,7 @@ window.SLIDES_SYNC = {
     },
     {
       "page": 5,
-      "time": 42,
+      "time": null,
       "img": "assets/slides/axu-147/slide_05.webp"
     },
     {
@@ -335,12 +335,12 @@ window.SLIDES_SYNC = {
     },
     {
       "page": 11,
-      "time": 134,
+      "time": null,
       "img": "assets/slides/axu-147/slide_11.webp"
     },
     {
       "page": 12,
-      "time": 134,
+      "time": null,
       "img": "assets/slides/axu-147/slide_12.webp"
     },
     {
@@ -360,7 +360,7 @@ window.SLIDES_SYNC = {
     },
     {
       "page": 16,
-      "time": 209,
+      "time": null,
       "img": "assets/slides/axu-147/slide_16.webp"
     },
     {
@@ -370,7 +370,7 @@ window.SLIDES_SYNC = {
     },
     {
       "page": 18,
-      "time": 239,
+      "time": null,
       "img": "assets/slides/axu-147/slide_18.webp"
     },
     {
@@ -385,7 +385,7 @@ window.SLIDES_SYNC = {
     },
     {
       "page": 21,
-      "time": 315,
+      "time": null,
       "img": "assets/slides/axu-147/slide_21.webp"
     },
     {
@@ -425,7 +425,7 @@ window.SLIDES_SYNC = {
     },
     {
       "page": 29,
-      "time": 457,
+      "time": null,
       "img": "assets/slides/axu-147/slide_29.webp"
     },
     {
@@ -497,12 +497,12 @@ window.SLIDES_SYNC = {
     },
     {
       "page": 9,
-      "time": 136,
+      "time": 152,
       "img": "assets/slides/axu-148/slide_09.webp"
     },
     {
       "page": 10,
-      "time": 152,
+      "time": 168,
       "img": "assets/slides/axu-148/slide_10.webp"
     },
     {
@@ -564,7 +564,7 @@ window.SLIDES_SYNC = {
     },
     {
       "page": 5,
-      "time": 57,
+      "time": null,
       "img": "assets/slides/axp-145/slide_05.webp"
     },
     {
@@ -574,12 +574,12 @@ window.SLIDES_SYNC = {
     },
     {
       "page": 7,
-      "time": 111,
+      "time": null,
       "img": "assets/slides/axp-145/slide_07.webp"
     },
     {
       "page": 8,
-      "time": 111,
+      "time": null,
       "img": "assets/slides/axp-145/slide_08.webp"
     },
     {
@@ -589,7 +589,7 @@ window.SLIDES_SYNC = {
     },
     {
       "page": 10,
-      "time": 144,
+      "time": 139,
       "img": "assets/slides/axp-145/slide_10.webp"
     },
     {
@@ -644,7 +644,7 @@ window.SLIDES_SYNC = {
     },
     {
       "page": 21,
-      "time": 328,
+      "time": null,
       "img": "assets/slides/axp-145/slide_21.webp"
     },
     {
@@ -654,7 +654,7 @@ window.SLIDES_SYNC = {
     },
     {
       "page": 23,
-      "time": 356,
+      "time": null,
       "img": "assets/slides/axp-145/slide_23.webp"
     },
     {
@@ -664,7 +664,7 @@ window.SLIDES_SYNC = {
     },
     {
       "page": 25,
-      "time": 439,
+      "time": null,
       "img": "assets/slides/axp-145/slide_25.webp"
     },
     {
@@ -674,7 +674,7 @@ window.SLIDES_SYNC = {
     },
     {
       "page": 27,
-      "time": 465,
+      "time": null,
       "img": "assets/slides/axp-145/slide_27.webp"
     },
     {
@@ -696,7 +696,7 @@ window.SLIDES_SYNC = {
     },
     {
       "page": 2,
-      "time": 3,
+      "time": null,
       "img": "assets/slides/axp-146/slide_02.webp"
     },
     {
@@ -716,7 +716,7 @@ window.SLIDES_SYNC = {
     },
     {
       "page": 6,
-      "time": 73,
+      "time": null,
       "img": "assets/slides/axp-146/slide_06.webp"
     },
     {
@@ -751,7 +751,7 @@ window.SLIDES_SYNC = {
     },
     {
       "page": 13,
-      "time": 222,
+      "time": 231,
       "img": "assets/slides/axp-146/slide_13.webp"
     },
     {
@@ -761,12 +761,12 @@ window.SLIDES_SYNC = {
     },
     {
       "page": 15,
-      "time": 238,
+      "time": 255,
       "img": "assets/slides/axp-146/slide_15.webp"
     },
     {
       "page": 16,
-      "time": 255,
+      "time": 256,
       "img": "assets/slides/axp-146/slide_16.webp"
     },
     {
@@ -816,27 +816,27 @@ window.SLIDES_SYNC = {
     },
     {
       "page": 26,
-      "time": 582,
+      "time": null,
       "img": "assets/slides/axp-146/slide_26.webp"
     },
     {
       "page": 27,
-      "time": 582,
+      "time": null,
       "img": "assets/slides/axp-146/slide_27.webp"
     },
     {
       "page": 28,
-      "time": 582,
+      "time": null,
       "img": "assets/slides/axp-146/slide_28.webp"
     },
     {
       "page": 29,
-      "time": 582,
+      "time": null,
       "img": "assets/slides/axp-146/slide_29.webp"
     },
     {
       "page": 30,
-      "time": 582,
+      "time": null,
       "img": "assets/slides/axp-146/slide_30.webp"
     }
   ],
@@ -858,7 +858,7 @@ window.SLIDES_SYNC = {
     },
     {
       "page": 4,
-      "time": 30,
+      "time": 43,
       "img": "assets/slides/axs-150/slide_04.webp"
     },
     {
@@ -928,17 +928,17 @@ window.SLIDES_SYNC = {
     },
     {
       "page": 18,
-      "time": 213,
+      "time": 226,
       "img": "assets/slides/axs-150/slide_18.webp"
     },
     {
       "page": 19,
-      "time": 213,
+      "time": 241,
       "img": "assets/slides/axs-150/slide_19.webp"
     },
     {
       "page": 20,
-      "time": 213,
+      "time": 251,
       "img": "assets/slides/axs-150/slide_20.webp"
     },
     {
@@ -963,12 +963,12 @@ window.SLIDES_SYNC = {
     },
     {
       "page": 25,
-      "time": 309,
+      "time": 326,
       "img": "assets/slides/axs-150/slide_25.webp"
     },
     {
       "page": 26,
-      "time": 326,
+      "time": 335,
       "img": "assets/slides/axs-150/slide_26.webp"
     },
     {
@@ -983,7 +983,7 @@ window.SLIDES_SYNC = {
     },
     {
       "page": 29,
-      "time": 370,
+      "time": 383,
       "img": "assets/slides/axs-150/slide_29.webp"
     },
     {
